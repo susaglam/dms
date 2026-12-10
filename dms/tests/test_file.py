@@ -55,7 +55,7 @@ class FileFilestoreTestCase(StorageFileBaseCase):
             {
                 "name": "cut-off-photo.jpg",
                 "directory_id": self.directory_group_a.id,
-                "content": base64.b64encode(b"\xff\xd8\xff not really a jpeg"),
+                "content": base64.b64encode(b"\xff\xd8\xff not really a jpeg").decode(),
             }
         )
         self.assertTrue(broken.exists())
