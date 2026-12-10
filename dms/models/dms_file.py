@@ -147,7 +147,13 @@ class DMSFile(models.Model):
                 *Image.MIME.values(),
                 "image/svg+xml",
             ):
-                one.image_1920 = one.content
+                # A picture Pillow cannot decode (a photo cut off during the
+                # upload, a damaged scan) keeps its file type icon: refusing it
+                # here refused the whole upload.
+                try:
+                    one.image_1920 = one.content
+                except UserError:
+                    one.image_1920 = False
 
     def _compute_access_url(self):
         res = super()._compute_access_url()

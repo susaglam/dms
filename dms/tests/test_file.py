@@ -48,6 +48,19 @@ class FileFilestoreTestCase(StorageFileBaseCase):
         cls.directory_group_a.group_ids = [(4, cls.group_a.id)]
         cls.file2 = cls.create_file(directory=cls.sub_directory_x)
 
+    def test_undecodable_picture_is_still_saved(self):
+        """A picture Pillow cannot read (a photo cut off during the upload) is kept,
+        without a thumbnail, instead of refusing the upload."""
+        broken = self.file_model.create(
+            {
+                "name": "cut-off-photo.jpg",
+                "directory_id": self.directory_group_a.id,
+                "content": base64.b64encode(b"\xff\xd8\xff not really a jpeg"),
+            }
+        )
+        self.assertTrue(broken.exists())
+        self.assertFalse(broken.image_1920)
+
     @users("user-a")
     def test_unaccessible_file(self):
         dms_files = self.file_model.with_user(self.env.user).search(
