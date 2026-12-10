@@ -1109,7 +1109,7 @@ msgstr "Klasörlerle dosyaları doğrudan Odoo'da düzenlersiniz."
 #: model:ir.model.fields,field_description:dms.field_wizard_dms_file_move__directory_id
 #: model:onboarding.onboarding.step,title:dms.onboarding_step_create_directory
 msgid "Directory"
-msgstr "Dizin"
+msgstr "Klasör"
 
 #. module: dms
 #: model:ir.model.fields,field_description:dms.field_abstract_dms_mixin__display_name

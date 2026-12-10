@@ -1110,7 +1110,7 @@ msgstr "Met mappen ordent u bestanden direct in Odoo."
 #: model:ir.model.fields,field_description:dms.field_wizard_dms_file_move__directory_id
 #: model:onboarding.onboarding.step,title:dms.onboarding_step_create_directory
 msgid "Directory"
-msgstr "Folder"
+msgstr "Map"
 
 #. module: dms
 #: model:ir.model.fields,field_description:dms.field_abstract_dms_mixin__display_name
